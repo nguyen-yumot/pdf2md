@@ -6,7 +6,7 @@ now bundles three converters in one uv environment:
 | Tool | Best for | Notes |
 |---|---|---|
 | **marker** | PDFs with text and tables, scanned PDFs | Four modes from quick to most accurate (see below); optional LLM clean-up with OpenAI, Claude or Gemini. |
-| **docling** | Office files, EPUB, PDFs whose figures you need, RAG chunks | Reads DOCX/PPTX/XLSX/EPUB directly (keeps titles, lists, images), exports figures, many input and output formats. |
+| **docling** | Office files, EPUB, PDFs whose figures you need, RAG chunks | Reads DOCX/PPTX/XLSX/EPUB directly (keeps titles and lists; exports DOCX/PPTX images), exports PDF figures, many input and output formats. |
 | **markitdown** | Quick text-only extraction from almost anything | Fastest; no OCR, so scanned PDFs come out empty. |
 
 What you can do with it:
@@ -130,6 +130,9 @@ uv run --env-file .env docling convert slides.pptx --image-export-mode reference
 uv run --env-file .env docling convert input_folder --output downloads/docling      # whole folder
 ```
 
+In a folder, a file that fails (for example a scan without the right `--ocr-lang`) is
+reported and skipped; the others are still converted, but the command exits with code 1.
+
 `--image-export-mode referenced` saves figures as PNG files in `<name>_artifacts/`
 (`embedded` puts them inside the Markdown, `placeholder` leaves them out).
 
@@ -140,7 +143,7 @@ Useful options:
 | `--to md\|json\|html\|text\|chunks` | Output format; `chunks` gives RAG-ready chunks |
 | `--ocr-mode full_page` | OCR every page (replaces the PDF's text) |
 | `--ocr-engine ocrmac` | Use Apple's Vision OCR |
-| `--ocr-lang iso:ja` | OCR language: an `iso:` code, or the engine's own code such as `ja-JP` for ocrmac. Plain `ja` is rejected. Needed for scanned non-English pages: docling's default OCR returns nothing for a Japanese scan |
+| `--ocr-lang iso:ja` | OCR language: an `iso:` code, or the engine's own code such as `ja-JP` for ocrmac. Plain `ja` is rejected. Needed for scanned non-English pages: docling's default OCR returns nothing for a Japanese scan. For mixed folders list several: `--ocr-lang iso:ja,iso:en` |
 | `--no-ocr` | Skip OCR (faster for clean text PDFs) |
 | `--pipeline vlm` | Convert with a vision-language model on MLX (default `granite_docling`; downloads the model; not tested here) |
 | `--pipeline asr` | Transcribe audio/video. Not tested here: the default Whisper backends (`openai-whisper`, `mlx-whisper`) are not installed, so pick a model that runs on mlx-audio or transformers |
