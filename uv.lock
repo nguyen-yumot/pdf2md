@@ -21,7 +21,6 @@ overrides = [
     { name = "huggingface-hub", specifier = ">=2.5" },
     { name = "mpmath", specifier = ">=1.4.1" },
     { name = "openai", specifier = ">=3.60" },
-    { name = "pdfplumber", specifier = ">=0.11.11" },
     { name = "pypdfium2", specifier = ">=5.15.2" },
     { name = "semchunk", specifier = ">=4.1" },
     { name = "tenacity", specifier = ">=9.2.1" },

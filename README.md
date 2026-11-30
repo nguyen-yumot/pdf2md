@@ -140,7 +140,7 @@ Useful options:
 | `--to md\|json\|html\|text\|chunks` | Output format; `chunks` gives RAG-ready chunks |
 | `--ocr-mode full_page` | OCR every page (replaces the PDF's text) |
 | `--ocr-engine ocrmac` | Use Apple's Vision OCR |
-| `--ocr-lang ja` | OCR language hint |
+| `--ocr-lang iso:ja` | OCR language: an `iso:` code, or the engine's own code such as `ja-JP` for ocrmac. Plain `ja` is rejected. Needed for scanned non-English pages: docling's default OCR returns nothing for a Japanese scan |
 | `--no-ocr` | Skip OCR (faster for clean text PDFs) |
 | `--pipeline vlm` | Convert with a vision-language model on MLX (default `granite_docling`; downloads the model; not tested here) |
 | `--pipeline asr` | Transcribe audio/video. Not tested here: the default Whisper backends (`openai-whisper`, `mlx-whisper`) are not installed, so pick a model that runs on mlx-audio or transformers |
@@ -161,7 +161,7 @@ uv run markitdown book.epub -o downloads/markitdown/book.md
 |---|---|---|
 | Text PDF with tables | marker `fast`; `balanced` for the best tables | Clean tables, drops running headers/footers |
 | Scanned PDF (English) | marker `balanced` | No OCR typos in tests; `fast` is 8× quicker with a few typos |
-| Scanned PDF (Japanese) | marker `balanced` or docling | Vision-model OCR |
+| Scanned PDF (Japanese) | marker `balanced`; also marker `fast`, or docling with `--ocr-engine ocrmac --ocr-lang iso:ja` | 100% / 99% / 99.7% of characters right in a test scan |
 | Japanese digital PDF / EPUB / Office | marker `fast`, docling | Keep the file's exact text (see the caution above) |
 | PDF with charts/photos you need | docling, or marker `balanced` | Both save figures as images |
 | DOCX / PPTX | docling | Keeps the title, bullet lists and images |
@@ -196,3 +196,5 @@ the cap allows the newer version, and re-test after big upgrades.
 | A scanned PDF comes out empty | markitdown and marker `no_ocr` have no OCR; use marker `fast`/`balanced` or docling. |
 | A `llama-server` keeps running | You used `--keep_server`; stop it with `pkill llama-server`. |
 | `Error: The input file … does not exist` from docling | Use `docling convert <file>`, not `docling <file>`. |
+| docling: `Markdown export produced empty output` on a scanned non-English PDF | Set the OCR language, e.g. `--ocr-engine ocrmac --ocr-lang iso:ja`. |
+| docling: `OcrMac has no model for the OCR language 'ja'` | Write the language as `iso:ja` (or `ja-JP`). |

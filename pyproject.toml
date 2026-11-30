@@ -26,9 +26,9 @@ dependencies = [
 #   surya-ocr 0.24.0:   huggingface-hub<2, openai<3
 #   pdftext 0.7.1:      pypdfium2==5.10.1
 #   docling-core 2.108: typer<0.28, semchunk<4, tree-sitter<0.27
-#   google-genai 2.x:   tenacity<9.2 (gone with google-genai 3)
+#   google-genai 3.6:   tenacity<9.2
 #   sympy 1.14:         mpmath<1.4
-#   (pdfplumber is held back only indirectly)
+# pdfplumber 0.11.11 needs pypdfium2>=5.15.2, so it comes with the pypdfium2 lift.
 # Not lifted: weasyprint stays <64 (marker-pdf[full] cap). WeasyPrint 64+ changed
 # its URL-fetcher API and marker's DOCX/PPTX/EPUB conversion fails with it.
 # Remove an entry once the package that set the cap allows the new version.
@@ -39,7 +39,6 @@ override-dependencies = [
     "huggingface-hub>=2.5",
     "mpmath>=1.4.1",
     "openai>=3.60",
-    "pdfplumber>=0.11.11",
     "pypdfium2>=5.15.2",
     "semchunk>=4.1",
     "tenacity>=9.2.1",
