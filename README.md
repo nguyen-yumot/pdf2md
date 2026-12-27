@@ -183,7 +183,8 @@ marker, surya, pdftext, docling-core, google-genai and sympy, so every package c
 its latest release; the comment there says which package set each cap. They were checked
 on 2026-11-30 by converting PDFs, a scan, DOCX/PPTX/XLSX/EPUB with all three tools (same
 output as with the caps), by running marker's balanced and vllm modes, and by calling
-marker's OpenAI, Claude and Gemini services.
+marker's OpenAI, Claude and Gemini services. The 2026-12-27 upgrade was re-checked the
+same way, except that the LLM services ran against a local mock server, not the real APIs.
 **WeasyPrint stays below 64** on purpose: WeasyPrint 64+ changed an API and marker's
 DOCX/PPTX/EPUB conversion fails with it. Remove an override once the package that set
 the cap allows the newer version, and re-test after big upgrades.
